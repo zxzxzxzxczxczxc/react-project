@@ -1,0 +1,95 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap");
+
+:root {
+  --bg: #edf3fa;
+  --surface: #f8fbff;
+  --surface-alt: #e7eef9;
+  --text: #1a2735;
+  --muted: #5a687a;
+  --line: #c9d6e6;
+  --accent: #2e6fb7;
+  --accent-dark: #21558d;
+  --brand: #1a4f8a;
+  --ok: #1e7a55;
+  --error: #ad2f35;
+  --radius: 10px;
+  --shadow: 0 18px 32px rgba(18, 48, 84, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "IBM Plex Sans", "Trebuchet MS", sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%, #d9e9ff 0, transparent 32%),
+    radial-gradient(circle at 80% 10%, #d8f0ff 0, transparent 28%),
+    linear-gradient(180deg, #f4f8ff 0%, #eef4fc 70%, #e7effa 100%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  width: min(1200px, calc(100% - 2rem));
+  margin: 2.2rem auto;
+  animation: reveal 0.45s ease;
+}
+
+.page-title {
+  margin: 0 0 0.7rem;
+  font-family: "PT Serif", Georgia, serif;
+  letter-spacing: 0.02em;
+  font-size: clamp(2rem, 2.8vw, 2.6rem);
+}
+
+.page-lead {
+  margin: 0 0 1.6rem;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .main {
+    width: calc(100% - 1rem);
+    margin: 1rem auto;
+  }
+}

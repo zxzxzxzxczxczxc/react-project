@@ -1,0 +1,36 @@
+.footer {
+  padding: 1.2rem 0;
+  color: #5b6d82;
+  border-top: 1px solid var(--line);
+  background: rgba(244, 249, 255, 0.75);
+}
+
+.inner {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.copy {
+  margin: 0;
+}
+
+.links {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.links a {
+  border-bottom: 1px dashed #9fb6cf;
+}
+
+@media (max-width: 767px) {
+  .inner {
+    width: calc(100% - 1rem);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

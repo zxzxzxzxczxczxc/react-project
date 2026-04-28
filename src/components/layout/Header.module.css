@@ -1,0 +1,129 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(248, 252, 255, 0.95);
+  border-bottom: 1px solid #c9d8ea;
+  backdrop-filter: blur(7px);
+}
+
+.inner {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.brand {
+  display: grid;
+  gap: 0.1rem;
+  color: #1d3f69;
+}
+
+.brandTop {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6a7e94;
+}
+
+.brandName {
+  font-size: 1.3rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-family: "PT Serif", Georgia, serif;
+}
+
+.nav {
+  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.link {
+  position: relative;
+  color: #2b3f56;
+  padding: 0.2rem 0;
+  transition: color 0.2s ease;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.2rem;
+  width: 0;
+  height: 2px;
+  background: rgba(26, 79, 138, 0.45);
+  transition: width 0.2s ease;
+}
+
+.link:hover {
+  color: #21558d;
+}
+
+.link:hover::after {
+  width: 100%;
+}
+
+.linkActive {
+  color: #1a4f8a;
+}
+
+.linkActive::after {
+  width: 100%;
+}
+
+.cartLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cartBadge {
+  min-width: 1.55rem;
+  padding: 0.12rem 0.35rem;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.79rem;
+  color: #1a4f8a;
+  background: rgba(26, 79, 138, 0.1);
+  border: 1px solid rgba(26, 79, 138, 0.24);
+}
+
+@media (max-width: 900px) {
+  .inner {
+    min-height: 72px;
+    gap: 0.7rem;
+  }
+
+  .brandName {
+    font-size: 1.12rem;
+  }
+
+  .nav {
+    gap: 0.75rem;
+    font-size: 0.94rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    width: calc(100% - 1rem);
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding: 0.65rem 0;
+  }
+
+  .nav {
+    justify-self: start;
+    gap: 0.9rem;
+    row-gap: 0.45rem;
+  }
+}
